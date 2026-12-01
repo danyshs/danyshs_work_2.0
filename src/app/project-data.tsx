@@ -17,6 +17,16 @@ export const my_sections: Section[] = [
     title: "Personal Projects",
     projects: [
       {
+        href: "./projects/carty-phone-to-map",
+        imgsrc: "bg-kh_pic",
+        hoverimgsrc: "group-hover:bg-cyan-900 duration-500 bg-contain",
+        alt: "Carty (phone to D&D map)",
+        altdesc:
+          "A walk-through video becomes an overhead tabletop map, fully offline. " +
+          "Classical CV builds the geometry; on-device Gemma only files corrective commits.",
+        main: true,
+      },
+      {
         href: "./projects/gmail_sorting",
         imgsrc: "bg-gmail_sorting bg-black",
         hoverimgsrc: "group-hover:bg-black/50 duration-500 bg-contain",
@@ -42,15 +52,6 @@ export const my_sections: Section[] = [
         main: true,
       },
       {
-        href: "https://gist.github.com/danyshs/c60a04e034cd8a4fecc406d3bfb77c9a",
-        imgsrc: "bg-disc_whisp",
-        hoverimgsrc: "group-hover:bg-cyan-900 duration-500 bg-contain",
-        alt: "DiscWhisper",
-        altdesc:
-          "Live closed captions, color-coded by speaker, for chaotic multi-voice calls. Write-up.",
-        main: false,
-      },
-      {
         href: "https://github.com/A-Ricemusic/Developer-Week-Hackathon-2025-Caregiver",
         imgsrc: "bg-kh_pic",
         hoverimgsrc: "group-hover:bg-cyan-900 duration-500 bg-contain",
@@ -68,14 +69,24 @@ export const my_sections: Section[] = [
     title: "Game Dev",
     projects: [
       {
-        href: "https://github.com/danyshs/winlator-app",
+        href: "./projects/winlator-powervr-graphics",
         imgsrc: "bg-kh_pic",
         hoverimgsrc: "group-hover:bg-blue-800 duration-500 bg-contain",
-        alt: "Winlator & Mesa (Pixel Graphics)",
+        alt: "Winlator on Pixel (PowerVR graphics)",
         altdesc:
-          "Running Windows PC games on a Pixel's PowerVR GPU. Mesa 22.2.5 Zink patches, Vortek Vulkan forwarding fixes, " +
-          "explorer.exe reverse engineering, and custom USB controller pass-through.",
+          "Running Mewgenics and Slay the Spire 2 on a Pixel's PowerVR GPU: Mesa 22.2.5 Zink patches, " +
+          "Vortek Vulkan forwarding fixes, explorer.exe reconstruction, and a BC6H/BC7 CPU texture decoder.",
         main: true,
+      },
+      {
+        href: "https://github.com/danyshs/DualSense-Probe-Android",
+        imgsrc: "bg-kh_pic",
+        hoverimgsrc: "group-hover:bg-blue-800 duration-500 bg-contain",
+        alt: "DualSense Probe (PS5 controller)",
+        altdesc:
+          "A raw joy.cpl for Android: every trigger, gyro, touchpad and lightbar report read " +
+          "directly over USB HID next to the Android APIs, plus the SELinux bug eating lightbar commands.",
+        main: false,
       },
       {
         href: "./",
@@ -91,9 +102,7 @@ export const my_sections: Section[] = [
     title: "Research",
     projects: [
       {
-        href:
-          "https://www.researchgate.net/publication/" +
-          "395541308_A_Traditional_Approach_to_Symbolic_Piano_Continuation",
+        href: "./projects/symbolic-piano-continuation",
         imgsrc: "bg-kh_pic",
         hoverimgsrc: "group-hover:bg-blue-800 duration-500 bg-contain",
         alt: "A Traditional Approach to Symbolic Piano Continuation",

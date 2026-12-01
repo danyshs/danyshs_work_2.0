@@ -35,7 +35,7 @@ export default function ProjectCardLink({ card, isBanner = false }: ProjectCardL
             <div>
               {card.alt}
               <div className="w-full h-1 bg-black/50" />
-              <div className="text-black break-before-all font-mono">{card.altdesc}</div>
+              <div className="text-black break-words font-mono">{card.altdesc}</div>
             </div>
           </div>
         )}

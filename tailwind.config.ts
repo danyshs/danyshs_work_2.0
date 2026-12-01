@@ -70,7 +70,6 @@ const config: Config = {
         disc_whisp: "url('/img/discwhisper.webp')",
         kh_pic: "url('/img/og.webp')",
         surprise: "url('/img/surprise.webp')",
-        surprise2: "url('/img/surprise2.webp')",
         surprise3: "url('/img/surprise3.webp')",
         surprise4: "url('/img/surprise4.webp')",
         surprise5: "url('/img/surprise5.webp')",

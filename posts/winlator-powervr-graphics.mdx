@@ -3,6 +3,7 @@ title: "Debugging Vulkan & PowerVR on Android: Running Windows Games on Pixel"
 description: "How Mesa Zink, Vortek, and Wine interact on a mobile PowerVR GPU, and why hunting bugs across 10 builds required building a hardware probe suite."
 date: "2026-11-17"
 tags: ["systems", "vulkan", "winlator", "powervr", "reverse-engineering"]
+repository: danyshs/winlator-powervr-casestudy
 ---
 
 Getting Windows games like *Mewgenics* and *Slay the Spire 2* running on an Android phone's PowerVR GPU is an exercise in peeling back layered abstractions until you find the exact contract violation.
@@ -10,10 +11,10 @@ Getting Windows games like *Mewgenics* and *Slay the Spire 2* running on an Andr
 The graphics chain looks straightforward on paper:
 
 ```
-Game (Direct3D / GL) 
-  → Mesa Zink (OpenGL on Vulkan) 
-    → SPIR-V 
-      → Vortek (Winlator Vulkan Forwarding) 
+Game (Direct3D / GL)
+  → Mesa Zink (OpenGL on Vulkan)
+    → SPIR-V
+      → Vortek (Winlator Vulkan Forwarding)
         → PowerVR Driver
 ```
 
@@ -23,15 +24,33 @@ In practice, a black screen or dropped frame can come from any link in that chai
 2. **Missing Sampled Image Usage:** The window textures lacked `GPU_SAMPLED_IMAGE` usage flags, rendering them black when sampled as quads.
 3. **Pipeline Cache Ring Overflow:** Vortek's pipeline cache reply exceeded client ring bounds, silently killing the game process after 10 minutes of play.
 
+Peeling all three back is what got *Slay the Spire 2* from a black screen to its menu over 10 numbered test builds, and *Mewgenics* now renders and plays on the same GPU.
+
 ### The 14-Minute Feedback Loop & Why Probes Mattered
 
 Running tests required pushing builds to a physical Pixel 11 Pro XL because the bug was specific to how PowerVR hardware interprets vertex inputs. Running 10 hunt builds took about 14 minutes per round trip.
 
 To stop hunting in the dark, I built a deterministic Vulkan probe and benchmark suite. Instead of guessing whether a buffer holds data or whether the window system dropped an alpha flag, each probe isolates one layer boundary against a control and reports verifiable numbers with units.
 
+### Reverse Engineering the Shipped Binaries
+
+Two pieces of the stack needed rebuilding from the shipped binaries, because the source I had didn't match what the phone was running:
+
+- **explorer.exe reconstruction:** recovered every change Winlator made to Wine's `explorer.exe` from the shipped binary (.pdata ranges, delay-import table), then rebuilt them as a source patch on stock Wine 10.10 that matches the original per function. The app ships that explorer, hash-guarded, so users keep any desktop customizations.
+- **BC6H/BC7 CPU texture decoder:** a driver probe showed this GPU has no hardware BC6H/BC7 support, so I wrote a CPU decoder that is bit-exact against Mesa 26.2.6 (73bf892). [The whole probe-led case study is public.](https://github.com/danyshs/winlator-powervr-casestudy)
+
+### Input Fixes the Games Needed
+
+- Captured mouse went dead after any tap in touch mode; batched mouse samples were dropped entirely.
+- A keyboard with a stray joystick axis (my Keychron Q11) was misread as a controller, which is a little funny for a keyboard.
+- Held keys never repeated, and touch double-taps landed outside Windows' double-click box.
+- Added an optional tap ring and stick deadzone once the real causes were pinned.
+
 ### Controller USB Pass-Through
 
-Android's standard gamepad API abstracts away controller descriptors, dropping support for advanced features. To fix this, I designed a direct USB controller pass-through:
-- Shipped a custom `winebus.sys` driver pair with a Unix socket bridge.
-- Implemented USB descriptor parsing, pad reader, and frame codec directly.
-- Added backpressure handling: when socket buffers fill up, stale frames are dropped to keep the controller connected rather than crashing Wine.
+Android's standard gamepad API abstracts away controller descriptors, dropping support for advanced features. To fix this, I built a direct USB controller pass-through:
+
+- The pass-through `winebus.sys` pair with a Unix socket bridge, plus USB descriptor parsing, a pad reader and a frame codec, all building reproducibly from Wine 10.10 stock source plus patches.
+- Backpressure: when socket buffers fill up, stale frames are dropped so the controller stays connected rather than crashing Wine.
+
+Honest status, because that matters more here: replayed-frame tests pass on Linux (Steam finds the pad, malformed frames close the socket, two pads and hotplug work), and the app ships the pair, but the full phone test with an actual game has not run yet. So: pass-through built and gated, not yet game-proven.
