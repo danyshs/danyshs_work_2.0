@@ -12,8 +12,9 @@ const NOTE_FOR_KEY: ReadonlyMap<string, Note> = new Map<string, Note>([
   ["y", "G5"],
   ["s", "Eb6"],
   ["h", "Bb5"],
+  // dash is deliberately not a note: it would play F6 but push "-" into the
+  // score, so anyone following the sound would never unlock. underscore only
   ["_", "F6"],
-  ["-", "F6"],
   ["S", "G6"],
 ]);
 
