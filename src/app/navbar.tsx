@@ -4,10 +4,12 @@ import { my_contacts } from "./contacts-data";
 import preloadImages from "../utils/preload-images";
 import DanyshS from "../components/danysh-s";
 import TitleText from "../components/title-text";
-import { playKey } from "../utils/sound-utils";
+import { playKey, setUnlockListener } from "../utils/sound-utils";
 
 export default function Navbar() {
   const [activeChar, setActiveChar] = useState<string | null>(null);
+  const [keybladeMaster, setKeybladeMaster] = useState(false);
+  const [riddleOpen, setRiddleOpen] = useState(false);
 
   useEffect(() => {
     preloadImages([
@@ -18,11 +20,16 @@ export default function Navbar() {
       "/img/lol2_youtube.webp",
     ]);
 
-    const handleKeyPress = (event: KeyboardEvent) => playKey(event.key, setActiveChar);
+    // the F12 hello: inspectors get invited to play, not just told the piano exists
+    console.info(
+      "0.000000% // The Cavern remembers. " +
+        "Tap the letters of Danysh_S or type the keyblade notes: n y a D ... " +
+        "(full score inside Inspect -> Elements)"
+    );
 
-    window.addEventListener("keydown", handleKeyPress);
+    setUnlockListener(() => setKeybladeMaster(true));
     return () => {
-      window.removeEventListener("keydown", handleKeyPress);
+      setUnlockListener(undefined);
     };
   }, []);
 
@@ -35,7 +42,13 @@ export default function Navbar() {
   const playChar = (char: string) => playKey(char, setActiveChar);
 
   return (
-    <div className="relative w-full preload-hover-images">
+    <div
+      className={[
+        "relative w-full preload-hover-images",
+        // the reward for playing the whole score: a soft crystal glow
+        keybladeMaster ? "drop-shadow-[0_0_25px_rgba(103,232,249,0.65)]" : "",
+      ].join(" ")}
+    >
       <div className="absolute inset-0 bg-blue-400/50 h-full"></div>
       <div
         className={[
@@ -61,7 +74,7 @@ export default function Navbar() {
         </div>
         <div className="flex mt-12 items-center justify-center space-x-5 z-10 md:space-x-10">
           {my_contacts.map((contact) => (
-            <a key={contact.href} href={contact.href}>
+            <a key={contact.href} href={contact.href} aria-label={contact.label}>
               <div
                 className={[
                   "ring-6 ring-blue-800/50 md:w-16 md:h-16 w-12 h-12 mt-2",
@@ -72,7 +85,23 @@ export default function Navbar() {
               />
             </a>
           ))}
+          <button
+            type="button"
+            // Steins;Gate divergence, shown before the score is played;
+            // KH players know a keyhole when they unlock one
+            onClick={() => setRiddleOpen((open) => !open)}
+            className="font-mono text-cyan-900 hover:text-purple-900 cursor-pointer select-none"
+            title={keybladeMaster ? "Keyblade Master" : "divergence"}
+          >
+            {keybladeMaster ? "◎ keyblade unlocked" : "1.048596%"}
+          </button>
         </div>
+        {riddleOpen && (
+          <div className="w-full text-center font-mono text-cyan-900 text-sm pb-1">
+            four keys open the Cavern: n y a D ... (full score inside Inspect →
+            Elements)
+          </div>
+        )}
         <div className="w-full mt-2 bg-blue-transparent backdrop-blur-2xl mb-2"></div>
       </div>
       <div className="w-full h-2 bg-blue-800"></div>

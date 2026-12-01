@@ -1,4 +1,9 @@
 declare module "howler" {
+  // global Howler singleton; ctx is null until the first sound unlocks audio
+  export const Howler: {
+    ctx: AudioContext | null;
+  };
+
   export class Howl {
     constructor(options: HowlOptions);
     play(spriteOrId?: string | number): number;

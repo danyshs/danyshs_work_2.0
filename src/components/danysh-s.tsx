@@ -41,20 +41,20 @@ const DanyshS = ({
       {text.split("").map((char, index) => (
         <span
           key={index}
-          className={`transition duration-300 ${getHighlightClass(
+          className={`cursor-pointer transition duration-300 ${getHighlightClass(
             char
           )} hover:text-purple-900 hover:scale-125`}
           onClick={() => playSound(char)}
+          // the only affordance that a letter is playable: the cursor and tooltip
+          title={`play ${char}`}
         >
           {char}
         </span>
       ))}
-      {pathname === "/" && (
-        <div className="text-lg flex font-pixarrows text-cyan-900">
-          a
-          <div className="text-lg md:text-xl font-mono text-cyan-900">Type</div>
-        </div>
-      )}
+      {/* always visible: the piano works on every page, so the invitation does too */}
+      <div aria-hidden="true" className="text-lg md:text-xl font-mono text-cyan-900">
+        ♪ play me
+      </div>
     </div>
   );
 };
