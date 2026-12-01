@@ -15,3 +15,12 @@ export function pushKey(melody: string, key: string): string {
 export function isKeybladeMaster(melody: string): boolean {
   return melody === KEYBLADE_SCORE;
 }
+
+// Shift fires its own keydown just before every capital in the score
+// ("nyaD..."), so a modifier must not wipe a half-typed tune; any other
+// stray one-character key still resets it
+export function nextTypedMelody(melody: string, key: string, hasNote: boolean): string {
+  if (hasNote) return pushKey(melody, key);
+  if (key.length > 1) return melody;
+  return "";
+}

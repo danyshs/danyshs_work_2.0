@@ -27,8 +27,12 @@ export default function Navbar() {
         "(full score inside Inspect -> Elements)"
     );
 
+    const handleKeyPress = (event: KeyboardEvent) => playKey(event.key, setActiveChar);
+    window.addEventListener("keydown", handleKeyPress);
+
     setUnlockListener(() => setKeybladeMaster(true));
     return () => {
+      window.removeEventListener("keydown", handleKeyPress);
       setUnlockListener(undefined);
     };
   }, []);

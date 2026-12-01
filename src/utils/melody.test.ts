@@ -1,11 +1,13 @@
 // goal: prove the buffer matches the full score, tolerates leading junk,
-// never matches a partial score, and caps its own length.
+// never matches a partial score, caps its own length, and survives the
+// modifier keys that precede capitals in the score.
 // methodology: slide every prefix and wrap case through the real functions.
 import { describe, expect, test } from "bun:test";
 import {
   isKeybladeMaster,
   KEYBLADE_SCORE,
   MELODY_BUFFER_MAX,
+  nextTypedMelody,
   pushKey,
 } from "./melody";
 
@@ -44,5 +46,31 @@ describe("isKeybladeMaster", () => {
   test("a wrong note in the score's place never unlocks", () => {
     const wrong = KEYBLADE_SCORE.slice(0, -1) + "z";
     expect(isKeybladeMaster(wrong)).toBe(false);
+  });
+});
+
+describe("nextTypedMelody", () => {
+  test("a stray one-character key resets the tune", () => {
+    expect(nextTypedMelody("nya", "x", false)).toBe("");
+    expect(nextTypedMelody("nya", "e", false)).toBe("");
+  });
+
+  test("modifier keys are ignored, not treated as strays", () => {
+    // Shift fires as its own keydown right before each capital in the score
+    expect(nextTypedMelody("nya", "Shift", false)).toBe("nya");
+    expect(nextTypedMelody("nya", "CapsLock", false)).toBe("nya");
+  });
+
+  test("the score typed with Shift chords still unlocks", () => {
+    // how the score is actually typed: nya, then Shift+D, etc.
+    const typed = ["n", "y", "a", "Shift", "D", "n", "y", "a", "D", "s", "D", "S",
+      "Shift", "_", "S", "Shift", "_", "s", "D", "n", "h"];
+    let melody = "";
+    const noteKeys = KEYBLADE_SCORE; // every score char carries a note
+    for (const key of typed) {
+      melody = nextTypedMelody(melody, key, noteKeys.includes(key));
+    }
+    expect(melody).toBe(KEYBLADE_SCORE);
+    expect(isKeybladeMaster(melody)).toBe(true);
   });
 });
