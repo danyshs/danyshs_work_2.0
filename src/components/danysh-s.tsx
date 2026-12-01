@@ -51,10 +51,12 @@ const DanyshS = ({
           {char}
         </span>
       ))}
-      {/* always visible: the piano works on every page, so the invitation does too */}
-      <div aria-hidden="true" className="text-lg md:text-xl font-mono text-cyan-900">
-        ♪ play me
-      </div>
+      {pathname === "/" && (
+        <div className="text-lg flex font-pixarrows text-cyan-900">
+          a
+          <div className="text-lg md:text-xl font-mono text-cyan-900">Type</div>
+        </div>
+      )}
     </div>
   );
 };

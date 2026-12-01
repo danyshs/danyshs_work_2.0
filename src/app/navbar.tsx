@@ -9,7 +9,6 @@ import { playKey, setUnlockListener } from "../utils/sound-utils";
 export default function Navbar() {
   const [activeChar, setActiveChar] = useState<string | null>(null);
   const [keybladeMaster, setKeybladeMaster] = useState(false);
-  const [riddleOpen, setRiddleOpen] = useState(false);
 
   useEffect(() => {
     preloadImages([
@@ -89,23 +88,7 @@ export default function Navbar() {
               />
             </a>
           ))}
-          <button
-            type="button"
-            // Steins;Gate divergence, shown before the score is played;
-            // KH players know a keyhole when they unlock one
-            onClick={() => setRiddleOpen((open) => !open)}
-            className="font-mono text-cyan-900 hover:text-purple-900 cursor-pointer select-none"
-            title={keybladeMaster ? "Keyblade Master" : "divergence"}
-          >
-            {keybladeMaster ? "◎ keyblade unlocked" : "1.048596%"}
-          </button>
         </div>
-        {riddleOpen && (
-          <div className="w-full text-center font-mono text-cyan-900 text-sm pb-1">
-            four keys open the Cavern: n y a D ... (full score inside Inspect →
-            Elements)
-          </div>
-        )}
         <div className="w-full mt-2 bg-blue-transparent backdrop-blur-2xl mb-2"></div>
       </div>
       <div className="w-full h-2 bg-blue-800"></div>
