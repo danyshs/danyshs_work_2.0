@@ -54,7 +54,7 @@ const DanyshS = ({
       {pathname === "/" && (
         <div className="text-lg flex font-pixarrows text-cyan-900">
           a
-          <div className="text-lg md:text-xl font-mono text-cyan-900">Type</div>
+          <div className="text-lg md:text-xl font-mono text-cyan-900">♪</div>
         </div>
       )}
     </div>
