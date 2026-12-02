@@ -31,7 +31,12 @@ function DayCell({ cell }: { cell: CalendarCell | null }) {
   if (cell === null) return <td className="border border-blue-400" />;
   const day = Number(cell.date.slice(8, 10));
   const cursor = cell.isToday ? " cal-cursor" : "";
-  const className = `${STATE_CLASS[cell.state]}${cursor}`;
+  // the selected day overrides its state class: glowing bold white, the same
+  // halo a Ramble day earns
+  const stateClass = cell.isFocus
+    ? "text-white font-bold ramble-glow"
+    : STATE_CLASS[cell.state];
+  const className = `${stateClass}${cursor}`;
   return (
     <td className="border border-blue-400 text-center w-7 h-7">
       {cell.state === "dim" ? (

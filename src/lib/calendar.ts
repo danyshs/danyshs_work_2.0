@@ -15,6 +15,8 @@ export interface CalendarCell {
   date: IsoDate;
   state: DayState;
   isToday: boolean;
+  // the day page the reader is on; renders glowing bold white
+  isFocus: boolean;
 }
 
 export interface CalendarView {
@@ -65,6 +67,7 @@ export function calendarView(input: CalendarInput): CalendarView {
         date,
         state: cellState(date, input, lastLinkable),
         isToday: input.today !== null && date === input.today,
+        isFocus: input.focusDate !== null && date === input.focusDate,
       };
     }),
   );

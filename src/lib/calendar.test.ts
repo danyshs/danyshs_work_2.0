@@ -33,7 +33,7 @@ test("server render: build-day month, later days dim, no today", () => {
 
 test("client render: today links with the cursor, tomorrow dim", () => {
   const cells = cellsOf(calendarView(input({ today: "2026-11-20" })));
-  expect(cells.get("2026-11-20")).toEqual({ date: "2026-11-20", state: "link", isToday: true });
+  expect(cells.get("2026-11-20")).toEqual({ date: "2026-11-20", state: "link", isToday: true, isFocus: false });
   expect(cells.get("2026-11-21")?.state).toBe("dim");
   expect(cells.get("2026-11-19")?.isToday).toBe(false);
 });
@@ -66,6 +66,15 @@ test("arrows stop at the start month and today's month; offsets clamp", () => {
 test("focusDate opens its own month", () => {
   const view = calendarView(input({ today: "2026-11-20", focusDate: "2026-10-31" }));
   expect(view.month).toEqual({ year: 2026, month: 10 });
+});
+
+// the day page the reader is on is the one and only glowing cell
+test("the focused day is flagged once, other days never", () => {
+  const none = cellsOf(calendarView(input({ today: "2026-11-20" })));
+  expect([...none.values()].some((cell) => cell.isFocus)).toBe(false);
+  const cells = cellsOf(calendarView(input({ today: "2026-11-20", focusDate: "2026-11-19" })));
+  expect(cells.get("2026-11-19")?.isFocus).toBe(true);
+  expect([...cells.values()].filter((cell) => cell.isFocus).length).toBe(1);
 });
 
 // a viewer whose clock is behind the first post still gets a usable calendar
