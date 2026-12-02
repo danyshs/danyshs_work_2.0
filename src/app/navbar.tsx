@@ -102,7 +102,7 @@ export default function Navbar() {
               "transition duration-300 hover:scale-105",
             ].join(" ")}
           >
-            [[BLOG]]
+            BLOG
           </Link>
         </div>
         <div className="w-full mt-2 bg-blue-transparent backdrop-blur-2xl mb-2"></div>
