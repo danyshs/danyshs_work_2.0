@@ -16,6 +16,15 @@ export function isKeybladeMaster(melody: string): boolean {
   return melody === KEYBLADE_SCORE;
 }
 
+// the piano's key alphabet: exactly the chars that carry a note. the score
+// spells all of them, so it doubles as the single source of truth for UI
+// affordances (which letters look playable) - keep in step with NOTE_FOR_KEY
+const NOTE_KEYS = new Set(KEYBLADE_SCORE.split(""));
+
+export function isNoteKey(key: string): boolean {
+  return NOTE_KEYS.has(key);
+}
+
 // Shift fires its own keydown just before every capital in the score
 // ("nyaD..."), so a modifier must not wipe a half-typed tune; any other
 // stray one-character key still resets it

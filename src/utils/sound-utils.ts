@@ -4,8 +4,9 @@ import { isKeybladeMaster, nextTypedMelody } from "./melody";
 const NOTES = ["G5", "F5", "C6", "D6", "Eb6", "F6", "Bb5", "G6"] as const;
 type Note = (typeof NOTES)[number];
 
-// the keys that make up the tune in the easter egg (score in layout.tsx)
-const NOTE_FOR_KEY: ReadonlyMap<string, Note> = new Map<string, Note>([
+// the keys that make up the tune in the easter egg (score in layout.tsx);
+// exported so tests can gate it against the score's key alphabet
+export const NOTE_FOR_KEY: ReadonlyMap<string, Note> = new Map<string, Note>([
   ["D", "D6"],
   ["a", "F5"],
   ["n", "C6"],

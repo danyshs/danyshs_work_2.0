@@ -5,11 +5,13 @@
 import { describe, expect, test } from "bun:test";
 import {
   isKeybladeMaster,
+  isNoteKey,
   KEYBLADE_SCORE,
   MELODY_BUFFER_MAX,
   nextTypedMelody,
   pushKey,
 } from "./melody";
+import { NOTE_FOR_KEY } from "./sound-utils";
 
 describe("pushKey", () => {
   test("appends and stays under the cap", () => {
@@ -72,5 +74,23 @@ describe("nextTypedMelody", () => {
     }
     expect(melody).toBe(KEYBLADE_SCORE);
     expect(isKeybladeMaster(melody)).toBe(true);
+  });
+});
+
+describe("isNoteKey", () => {
+  test("every score char is a note key and maps to a sound", () => {
+    for (const char of KEYBLADE_SCORE) {
+      expect(isNoteKey(char)).toBe(true);
+      expect(NOTE_FOR_KEY.has(char)).toBe(true);
+    }
+  });
+
+  test("no key outside the score is a note (drift gate both ways)", () => {
+    // a sound key the score never spells would light phantom letters in the title
+    expect([...NOTE_FOR_KEY.keys()].every(isNoteKey)).toBe(true);
+    expect(isNoteKey("d")).toBe(false); // the lowercase d in "Avid" is not a note
+    expect(isNoteKey("e")).toBe(false);
+    expect(isNoteKey("-")).toBe(false);
+    expect(isNoteKey("Shift")).toBe(false);
   });
 });
