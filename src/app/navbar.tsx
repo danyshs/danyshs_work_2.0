@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { my_contacts } from "./contacts-data";
 import preloadImages from "../utils/preload-images";
@@ -88,6 +89,21 @@ export default function Navbar() {
               />
             </a>
           ))}
+        </div>
+        {/* the fast way in: the blog is the site's living part, so it gets a door */}
+        <div className="flex justify-center mt-4 z-10">
+          <Link
+            href="/blog"
+            aria-label="The dev blog"
+            className={[
+              "font-comp_pixel text-3xl md:text-4xl px-8 py-1 select-none",
+              "text-cyan-900 border-4 border-blue-800/60 rounded-2xl",
+              "bg-blue-300/40 hover:text-purple-900 hover:bg-blue-300/60",
+              "transition duration-300 hover:scale-105",
+            ].join(" ")}
+          >
+            [[BLOG]]
+          </Link>
         </div>
         <div className="w-full mt-2 bg-blue-transparent backdrop-blur-2xl mb-2"></div>
       </div>
