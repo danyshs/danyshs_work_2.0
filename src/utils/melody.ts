@@ -25,6 +25,16 @@ export function isNoteKey(key: string): boolean {
   return NOTE_KEYS.has(key);
 }
 
+// the rotating phrases ("Tinkerer | AI Researcher | Avid Gamer") render in
+// caps, so their letters count as piano keys CASE-INSENSITIVELY; on a both-case
+// conflict (S AND s both carry notes) the lowercase note wins (user, 2026-12-02)
+export function phraseNoteFor(char: string): string | null {
+  const lower = char.toLowerCase();
+  if (isNoteKey(lower)) return lower;
+  if (isNoteKey(char)) return char;
+  return null;
+}
+
 // Shift fires its own keydown just before every capital in the score
 // ("nyaD..."), so a modifier must not wipe a half-typed tune; any other
 // stray one-character key still resets it

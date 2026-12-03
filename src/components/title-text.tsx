@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { isNoteKey } from "../utils/melody";
+import { phraseNoteFor } from "../utils/melody";
 
 // the three hats, one at a time: fade out, swap, fade in
 const PHRASES = ["Tinkerer", "AI Researcher", "Avid Gamer"] as const;
@@ -46,24 +46,27 @@ const TitleText = ({
         `transition-opacity duration-[700ms] ${visible ? "opacity-100" : "opacity-0"}`,
       ].join(" ")}
     >
-      {phrase.split("").map((char, index) =>
-        isNoteKey(char) ? (
+      {phrase.split("").map((char, index) => {
+        // phrase letters play case-insensitively (they render in caps);
+        // the resolved note, not the display char, is what sounds and glows
+        const note = phraseNoteFor(char);
+        return note !== null ? (
           // a button, not a bare span: the easter egg's own hint promises a
           // click/keyboard alternative, which needs focusable semantics
           <button
             type="button"
             key={index}
-            className={`italic bg-transparent border-0 p-0 inline cursor-pointer transition duration-300 ${activeChar === char ? "text-cyan-900 duration-75" : ""
+            className={`italic bg-transparent border-0 p-0 inline cursor-pointer transition duration-300 ${activeChar === note ? "text-cyan-900 duration-75" : ""
               } hover:text-cyan-900 hover:scale-110`}
-            onClick={() => playSound(char)}
-            aria-label={`play ${char}`}
+            onClick={() => playSound(note)}
+            aria-label={`play ${note}`}
           >
             {char}
           </button>
         ) : (
           <span key={index}>{char}</span>
-        )
-      )}
+        );
+      })}
     </blockquote>
   );
 };

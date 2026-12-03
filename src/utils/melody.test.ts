@@ -9,6 +9,7 @@ import {
   KEYBLADE_SCORE,
   MELODY_BUFFER_MAX,
   nextTypedMelody,
+  phraseNoteFor,
   pushKey,
 } from "./melody";
 import { NOTE_FOR_KEY } from "./sound-utils";
@@ -92,5 +93,34 @@ describe("isNoteKey", () => {
     expect(isNoteKey("e")).toBe(false);
     expect(isNoteKey("-")).toBe(false);
     expect(isNoteKey("Shift")).toBe(false);
+  });
+});
+
+describe("phraseNoteFor", () => {
+  test("phrase capitals resolve to the name letter's lowercase note", () => {
+    // the A in "AI Researcher" and "Avid Gamer" plays the a key
+    expect(phraseNoteFor("A")).toBe("a");
+  });
+
+  test("a both-case conflict resolves to the lowercase note", () => {
+    expect(phraseNoteFor("S")).toBe("s");
+  });
+
+  test("fell-through capitals note only through what the score spells", () => {
+    // lowercase d is not a note, so a phrase D falls back to the D note
+    expect(phraseNoteFor("D")).toBe("D");
+  });
+
+  test("letters not in the name stay unplayable, either case", () => {
+    expect(phraseNoteFor("T")).toBeNull();
+    expect(phraseNoteFor("i")).toBeNull();
+    expect(phraseNoteFor("e")).toBeNull();
+    expect(phraseNoteFor("v")).toBeNull();
+  });
+
+  test("existing lowercase phrase notes keep their own case", () => {
+    expect(phraseNoteFor("n")).toBe("n");
+    expect(phraseNoteFor("s")).toBe("s");
+    expect(phraseNoteFor("h")).toBe("h");
   });
 });
