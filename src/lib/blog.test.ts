@@ -114,6 +114,25 @@ test("excerptOf keeps underscores and asterisks, drops raw HTML", () => {
   expect(excerptOf("<div>block html</div>\n\nprose")).toBe("prose");
 });
 
+test("excerptOf reads day-file bullets and drops MDX comment markers", () => {
+  // the shape of posts/days/*.mdx: bullets are the substance, the JSX comment
+  // marks where a generated component renders — never preview text
+  const source = [
+    "- rebuilt the profile README around the builds and their receipts, with the hygiene rules written down and trip-tests for every gate",
+    "- commit signing configured end to end with the signing key registered so the graph keeps one identity",
+    "",
+    "{/* commit-inventory */}",
+    "commits that day:",
+    "",
+    "- 8 commits on the probe repo",
+  ].join("\n");
+  const excerpt = excerptOf(source);
+  expect(excerpt.startsWith("rebuilt the profile README")).toBe(true);
+  for (const gone of ["{/*", "commit-inventory", "commits that day:"]) {
+    expect(excerpt.includes(gone)).toBe(false);
+  }
+});
+
 test("pageCount rounds up and never drops below 1", () => {
   expect([0, 1, 10, 11, 20, 21].map(pageCount)).toEqual([1, 1, 1, 2, 2, 3]);
 });

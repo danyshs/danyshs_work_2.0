@@ -130,17 +130,28 @@ function inlineText(node: InlineNode, markdown: string): string {
   return mdastToString(node);
 }
 
-// MDX import/export lines read as prose in plain Markdown, so drop them before parsing
+// MDX import/export lines read as prose in plain Markdown, so drop them before parsing.
+// Same for MDX expression comments: the page eats {/* ... */}, a plain parse keeps it as text
+const MDX_COMMENT_LINE = /^\s*\{\/\*/;
+
 export function excerptOf(body: string): string {
   const markdown = body
     .split("\n")
     .filter((line) => !line.startsWith("import ") && !line.startsWith("export "))
+    .filter((line) => !MDX_COMMENT_LINE.test(line))
     .join("\n");
   const parts: string[] = [];
-  for (const node of fromMarkdown(markdown).children) {
-    if (node.type !== "paragraph") continue;
-    for (const child of node.children) parts.push(inlineText(child, markdown));
+  const proseOf = (paragraph: Extract<BlockNode, { type: "paragraph" }>) => {
+    for (const child of paragraph.children) parts.push(inlineText(child, markdown));
     parts.push(" ");
+  };
+  for (const node of fromMarkdown(markdown).children) {
+    if (node.type === "paragraph") proseOf(node);
+    // day files carry their substance as bullets; without list text every
+    // entry previews as the bare "commits that day:" label
+    else if (node.type === "list")
+      for (const item of node.children)
+        for (const block of item.children) if (block.type === "paragraph") proseOf(block);
   }
   const text = parts.join("").replace(/\s+/g, " ").trim();
   const codePoints = Array.from(text);
