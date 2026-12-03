@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Navbar from "../navbar";
 import MyBG from "../my-bg";
 import { my_sections } from "../project-data";
 import HeightAdjusterWrapper from "../../components/height-adjuster-wrapper";
 import ProjectCardLink from "../../components/project-card";
+
+// /projects used to inherit the site default title; the grid gets its own
+export const metadata: Metadata = {
+  title: "Projects",
+  openGraph: { title: "Projects · Danysh_S", description: "What I build and break." },
+};
 
 export default function AllProjects() {
   return (

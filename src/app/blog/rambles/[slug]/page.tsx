@@ -22,7 +22,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const index = await loadBlogIndex();
   const ramble = index.rambles.find((candidate) => candidate.slug === slug);
-  return ramble === undefined ? {} : { title: `${ramble.title} · Blog` };
+  return ramble === undefined
+    ? {}
+    : { title: `${ramble.title} · Blog`, openGraph: { title: `${ramble.title} · Blog · Danysh_S` } };
 }
 
 export default async function RamblePage({ params }: { params: Promise<{ slug: string }> }) {

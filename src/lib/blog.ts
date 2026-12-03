@@ -71,10 +71,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function splitFrontmatter(source: string): BlogPostFile {
-  const match = FRONTMATTER_PATTERN.exec(source);
-  if (match === null) return { frontmatter: {}, body: source };
+  // day files have no frontmatter and open with a generated "[AUTO] - Generated
+  // from code." marker line; eat it here so no card or page renders it raw
+  const stripped = source.replace(/^\s*\[AUTO\][^\n]*\n+/, "");
+  const match = FRONTMATTER_PATTERN.exec(stripped);
+  if (match === null) return { frontmatter: {}, body: stripped };
   const parsed: unknown = parseYaml(match[1] ?? "");
-  const body = source.slice(match[0].length);
+  const body = stripped.slice(match[0].length);
   if (parsed === null || parsed === undefined) return { frontmatter: {}, body };
   if (!isRecord(parsed)) throw new Error("frontmatter is not a key: value map");
   return { frontmatter: parsed, body };

@@ -26,7 +26,11 @@ const DanyshS = ({
       ].join(" ")}
     >
       {pathname !== "/" && (
-        <Link href="/" className="text-3xl md:text-6xl font-pixarrows text-cyan-900 cursor-pointer">
+        <Link
+          href="/"
+          aria-label="Back to home"
+          className="text-3xl md:text-6xl font-pixarrows text-cyan-900 cursor-pointer"
+        >
           a
         </Link>
       )}

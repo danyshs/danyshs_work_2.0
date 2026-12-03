@@ -3,6 +3,7 @@ title: "Carty: Turning a Phone Walk-Through into a Map, Fully On-Device"
 description: "Why I stopped asking an on-device LLM to draw maps, what it took to run Gemma on a phone, and the floor-height bug that collapsed every map into one blob."
 date: "2026-11-18"
 tags: ["android", "computer-vision", "on-device-ai", "flutter", "cpp"]
+repository: danyshs/carty
 ---
 
 Carty takes a video of you walking around a place and turns it into a top-down map, the kind you'd put on a table for a Dungeons & Dragons session. Two rules shape everything: it all runs on the phone, with no server, and the AI never draws the map.
@@ -59,3 +60,5 @@ I had assumed ARCore measures height from the floor. It doesn't: zero height is 
 ### Next
 
 Walls, rooms and doors from the grid; the model correcting the unclear spots; and rendering it as a map a person would recognise. I'll add to this post as that work lands.
+
+The code is on GitHub: [danyshs/carty](https://github.com/danyshs/carty).

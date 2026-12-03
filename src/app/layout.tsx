@@ -36,6 +36,8 @@ const fontClasses = [
 ].join(" ");
 
 export const metadata: Metadata = {
+  // og:image and friends resolve against this; without it every og:url is dead
+  metadataBase: new URL("https://www.danyshs.work"),
   title: {
     default: "Danysh_S · The Cavern of Remembrance",
     template: "%s · Danysh_S",

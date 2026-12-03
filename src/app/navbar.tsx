@@ -63,7 +63,9 @@ export default function Navbar() {
       >
         <div
           className={[
-            "flex flex-col-reverse md:gap-y-0 gap-y-12 -mb-12 md:mb-0 md:flex-col",
+            // no negative bottom margin on mobile: it squeezed Danysh_S
+            // against the rotating phrase on narrow phones
+            "flex flex-col-reverse md:gap-y-0 gap-y-12 md:flex-col",
             "items-center md:space-x-3",
           ].join(" ")}
         >

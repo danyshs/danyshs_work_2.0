@@ -48,6 +48,11 @@ export async function generateMetadata({
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.description,
+    // override the root's static og tags, or every share says "Cavern of Remembrance"
+    openGraph: {
+      title: `${post.frontmatter.title} · Danysh_S`,
+      description: post.frontmatter.description,
+    },
   };
 }
 

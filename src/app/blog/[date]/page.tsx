@@ -22,7 +22,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { date } = await params;
   if (!isIsoDate(date)) return {};
-  return { title: `${formatDate(date, "feed").split(" · ")[1] ?? date} · Blog` };
+  const label = `${formatDate(date, "feed").split(" · ")[1] ?? date} · Blog`;
+  return { title: label, openGraph: { title: `${label} · Danysh_S` } };
 }
 
 export default async function DayPage({ params }: { params: Promise<{ date: string }> }) {

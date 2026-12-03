@@ -48,15 +48,18 @@ const TitleText = ({
     >
       {phrase.split("").map((char, index) =>
         isNoteKey(char) ? (
-          <span
+          // a button, not a bare span: the easter egg's own hint promises a
+          // click/keyboard alternative, which needs focusable semantics
+          <button
+            type="button"
             key={index}
-            className={`cursor-pointer transition duration-300 ${activeChar === char ? "text-cyan-900 duration-75" : ""
+            className={`italic bg-transparent border-0 p-0 inline cursor-pointer transition duration-300 ${activeChar === char ? "text-cyan-900 duration-75" : ""
               } hover:text-cyan-900 hover:scale-110`}
             onClick={() => playSound(char)}
-            title={`play ${char}`}
+            aria-label={`play ${char}`}
           >
             {char}
-          </span>
+          </button>
         ) : (
           <span key={index}>{char}</span>
         )
